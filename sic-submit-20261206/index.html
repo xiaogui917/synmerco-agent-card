@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SIC Escrow task2 抢位</title>
+<title>SIC Escrow task2 提交结果</title>
 <style>
   body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; padding: 20px; background: #f5f6f8; color: #1a1a1a; }
   .card { max-width: 560px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
@@ -16,14 +16,15 @@
   .copy-btn { background: #444; margin-top: 10px; padding: 10px; font-size: 14px; }
   #status { margin-top: 16px; font-size: 14px; line-height: 1.7; white-space: pre-wrap; word-break: break-all; }
   .ok { color: #12805c; } .err { color: #c0392b; }
+  a { color: #2f6fed; }
 </style>
 </head>
 <body>
 <div class="card">
-  <h1>SIC Escrow task2 抢位</h1>
-  <p>这笔交易是向 SIC Escrow 合约发送 claim 调用，抢占 task2（15 USDC 托管）的执行席位。</p>
-  <p><b>交易金额为 0</b>，不付任何款、不押金，只付 Base 网络手续费（手续费可用 X Layer 的 USDT Gas 加油站抵扣）。</p>
-  <p>请用 OKX Web3 自托管钱包操作，发送前请核对下面三项与约定一致：</p>
+  <h1>SIC Escrow task2 提交结果</h1>
+  <p>这笔交易是向 SIC Escrow 合约调用 submitResult(2, resultHash)，提交 task2 的交付结果哈希，开启 3 天评审窗。交付全文发布在 GitHub issue 评论区，可先核对：<a href="https://github.com/siccfo/sic-escrow/issues/1" target="_blank" rel="noopener">siccfo/sic-escrow issue #1</a></p>
+  <p><b>交易金额为 0</b>，只付 Base 网络手续费（手续费可用 X Layer 的 USDT Gas 加油站抵扣）。</p>
+  <p>请用 OKX Web3 自托管钱包操作，发送前请核对下面几项与约定一致：</p>
 
   <div class="label">发送钱包（必须）</div>
   <div class="mono">0x93Be7f04DE2FD79379F910f598D13e16E5d8e867</div>
@@ -37,17 +38,20 @@
   <div class="label">金额（value）</div>
   <div class="mono">0</div>
 
-  <div class="label">调用数据（data）</div>
-  <div class="mono">0x8dd334950000000000000000000000000000000000000000000000000000000000000002</div>
+  <div class="label">resultHash</div>
+  <div class="mono">0x7ff7d7878268920781af7213f65deda0beedab8d3722d47457fbb5977e1a7970</div>
 
-  <button id="sendBtn" onclick="sendClaim()">连接钱包并发送</button>
+  <div class="label">调用数据（data）</div>
+  <div class="mono">0xd2ee66cf00000000000000000000000000000000000000000000000000000000000000027ff7d7878268920781af7213f65deda0beedab8d3722d47457fbb5977e1a7970</div>
+
+  <button id="sendBtn" onclick="sendSubmit()">连接钱包并发送</button>
   <div id="status"></div>
 </div>
 
 <script>
 var EXPECTED_ADDR = "0x93be7f04de2fd79379f910f598d13e16e5d8e867";
 var TO = "0x6a156bb17046cb941b79ac7691b242163f98a472";
-var DATA = "0x8dd334950000000000000000000000000000000000000000000000000000000000000002";
+var DATA = "0xd2ee66cf00000000000000000000000000000000000000000000000000000000000000027ff7d7878268920781af7213f65deda0beedab8d3722d47457fbb5977e1a7970";
 var BASE_CHAIN_ID = "0x2105"; // 8453
 
 function getProvider() {
@@ -75,7 +79,7 @@ function copyHash(hash) {
   }
 }
 
-async function sendClaim() {
+async function sendSubmit() {
   var btn = document.getElementById("sendBtn");
   btn.disabled = true;
   try {
@@ -130,7 +134,7 @@ async function sendClaim() {
       }]
     });
 
-    setStatus("交易已发送！\ntx hash：\n" + txHash + "\n\n请把这个 hash 发回聊天，小智会核链确认。", "ok");
+    setStatus("交易已发送！\ntx hash：\n" + txHash + "\n\n请把这个 hash 发回聊天，小智会核链确认评审窗开启。", "ok");
     var copyBtn = document.createElement("button");
     copyBtn.className = "copy-btn";
     copyBtn.textContent = "复制 tx hash";

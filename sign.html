@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Synmerco 钱包签名</title>
+<style>body{font-family:sans-serif;margin:20px;line-height:1.6}button{font-size:18px;padding:12px 24px}textarea{width:100%;height:120px}pre{white-space:pre-wrap;background:#f4f4f4;padding:10px}.warn{color:#b00;font-weight:bold}</style>
+</head><body>
+<h2>Synmerco 重新绑定钱包签名</h2>
+<p>请核对钱包地址必须是：<br><b>0x93Be7f04DE2FD79379F910f598D13e16E5d8e867</b></p>
+<p class="warn">只签名（personal_sign），不转钱、不付 gas、不授权代币。</p>
+<p>签名内容：</p>
+<pre id="msg">PLACEHOLDER</pre>
+<p>nonce 有效期 10 分钟，过期时间（北京时间）：<b id="exp">-</b>，请在过期前签完贴回。</p>
+<button id="btn">连接钱包并签名</button>
+<p id="status"></p>
+<p>签名结果（复制整段贴回聊天）：</p>
+<textarea id="out" readonly></textarea>
+<script>
+const MESSAGE = "PLACEHOLDER";
+const NONCE = "PLACEHOLDER";
+const EXPECT = "0x93be7f04de2fd79379f910f598d13e16e5d8e867";
+document.getElementById('btn').onclick = async () => {
+  const st = document.getElementById('status');
+  try {
+    if (!window.ethereum) { st.textContent = '未检测到钱包，请在 OKX App 内置浏览器打开本页。'; return; }
+    const accounts = await window.ethereum.request({method:'eth_requestAccounts'});
+    const acct = accounts[0];
+    if (acct.toLowerCase() !== EXPECT) { st.textContent = '钱包不对：当前 ' + acct + '，请切换到 0x93Be…e867 再签。'; return; }
+    const hex = '0x' + Array.from(new TextEncoder().encode(MESSAGE)).map(b=>b.toString(16).padStart(2,'0')).join('');
+    const sig = await window.ethereum.request({method:'personal_sign', params:[hex, acct]});
+    document.getElementById('out').value = JSON.stringify({nonce: NONCE, message: MESSAGE, signature: sig});
+    st.textContent = '签名成功，复制下面整段贴回聊天。';
+  } catch(e) { st.textContent = '失败：' + (e.message || e); }
+};
+</script></body></html>

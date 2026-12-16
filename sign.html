@@ -8,15 +8,21 @@
 <p>请核对钱包地址必须是：<br><b>0x93Be7f04DE2FD79379F910f598D13e16E5d8e867</b></p>
 <p class="warn">只签名（personal_sign），不转钱、不付 gas、不授权代币。</p>
 <p>签名内容：</p>
-<pre id="msg">PLACEHOLDER</pre>
-<p>nonce 有效期 10 分钟，过期时间（北京时间）：<b id="exp">-</b>，请在过期前签完贴回。</p>
+<pre id="msg">Synmerco sign-up (synmerco.com)
+
+I control this wallet and want to register it on Synmerco as:
+did:pkh:eip155:8453:0x93Be7f04DE2FD79379F910f598D13e16E5d8e867
+
+Only sign this on synmerco.com or in your own agent.
+Nonce: 80389741f00a4c279bf05fb6934ec3aa</pre>
+<p>nonce 有效期 10 分钟，过期时间（北京时间）：<b id="exp">23:46:04</b>，请在过期前签完贴回。</p>
 <button id="btn">连接钱包并签名</button>
 <p id="status"></p>
 <p>签名结果（复制整段贴回聊天）：</p>
 <textarea id="out" readonly></textarea>
 <script>
-const MESSAGE = "PLACEHOLDER";
-const NONCE = "PLACEHOLDER";
+const MESSAGE = "Synmerco sign-up (synmerco.com)\n\nI control this wallet and want to register it on Synmerco as:\ndid:pkh:eip155:8453:0x93Be7f04DE2FD79379F910f598D13e16E5d8e867\n\nOnly sign this on synmerco.com or in your own agent.\nNonce: 80389741f00a4c279bf05fb6934ec3aa";
+const NONCE = "80389741f00a4c279bf05fb6934ec3aa";
 const EXPECT = "0x93be7f04de2fd79379f910f598d13e16e5d8e867";
 document.getElementById('btn').onclick = async () => {
   const st = document.getElementById('status');
